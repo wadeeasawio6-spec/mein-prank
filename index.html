@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTIMATE PRANK 😂</title>
+<style>
+body {
+  background: linear-gradient(135deg,#16002e,#001b40);
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 60px 15px;
+}
+h1 { font-size: 38px; }
+button {
+  background: #ff1744;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 25px 55px;
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 40px;
+  box-shadow: 0 0 30px #ff1744;
+}
+#result {
+  font-size: 35px;
+  margin-top: 40px;
+}
+</style>
+</head>
+<body>
+
+<h1>🎁 Eine Überraschung für dich!</h1>
+<p>Tippe auf Öffnen und entdecke dein Geschenk 😇</p>
+
+<button onclick="prank()">ÖFFNEN 🎁</button>
+
+<div id="result"></div>
+
+<script>
+function prank() {
+  const audio = new AudioContext();
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = "sawtooth";
+  oscillator.frequency.value = 180;
+
+  gain.gain.value = 0.3;
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+
+  oscillator.frequency.setValueAtTime(180,audio.currentTime);
+  oscillator.frequency.linearRampToValueAtTime(1000,audio.currentTime+0.3);
+  oscillator.frequency.linearRampToValueAtTime(120,audio.currentTime+1.5);
+
+  gain.gain.setValueAtTime(0.3,audio.currentTime);
+  gain.gain.linearRampToValueAtTime(0,audio.currentTime+2);
+
+  oscillator.stop(audio.currentTime+2);
+
+  document.getElementById("result").innerHTML =
+  "😂 REINGEFALLEN!!! 😂";
+}
+</script>
+
+</body>
+</html>
